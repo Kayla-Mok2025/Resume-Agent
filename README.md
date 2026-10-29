@@ -1,98 +1,112 @@
-# 西米求职 · AI 简历诊断助手
 
-> 上传简历 + 粘贴岗位描述，一键获得岗位匹配度、简历优化建议、定制自我介绍、高频面试问题预测。
+# Ximi Career · AI Resume Assistant
 
----
-
-## 目录
-
-- [功能演示](#功能演示)
-- [系统架构](#系统架构)
-- [技术栈](#技术栈)
-- [快速启动](#快速启动)
-- [项目结构](#项目结构)
-- [API 接口](#api-接口)
-- [Dify Chatflow 配置](#dify-chatflow-配置)
-- [智能复用机制](#智能复用机制)
+> Upload your resume and paste a job description to receive AI-powered job matching analysis, resume optimization suggestions, personalized self-introductions, and predicted interview questions.
 
 ---
 
-## 功能演示
+## Table of Contents
 
-### 主页面
-
-<img width="1287" height="1252" alt="image" src="https://github.com/user-attachments/assets/255ed833-a998-4b61-b85e-4d23f463dbc2" />
-
-
-### 岗位匹配度分析
-
-<!-- TODO: 粘贴 match_score 结果页截图 -->
-
-### 简历优化建议
-
-<!-- TODO: 粘贴 polish_experience 结果页截图 -->
-
-### 定制自我介绍
-
-<!-- TODO: 粘贴 custom_intro 结果页截图 -->
-
-### 高频面试问题预测
-
-<!-- TODO: 粘贴 interview_questions 结果页截图 -->
+- [Feature Demo](#feature-demo)
+- [System Architecture](#system-architecture)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [API Reference](#api-reference)
+- [Dify Chatflow Configuration](#dify-chatflow-configuration)
+- [Smart Context Reuse](#smart-context-reuse)
 
 ---
 
-## 系统架构
+## Feature Demo
 
-<img width="1732" height="2302" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/f72d3dac-cc97-46ac-a17f-deaf65ecc7d4" />
+### Home Page
+
+<img width="1287" height="1252" alt="AI Resume Assistant home page" src="https://github.com/user-attachments/assets/255ed833-a998-4b61-b85e-4d23f463dbc2" />
+
+### Job Matching Analysis
+
+<!-- TODO: Add screenshot of match_score results -->
+
+### Resume Optimization Suggestions
+
+<!-- TODO: Add screenshot of polish_experience results -->
+
+### Personalized Self-Introduction
+
+<!-- TODO: Add screenshot of custom_intro results -->
+
+### Interview Question Prediction
+
+<!-- TODO: Add screenshot of interview_questions results -->
 
 ---
 
-## 技术栈
+## System Architecture
 
-| 层级 | 技术 |
-|------|------|
-| 前端框架 | React 18 + Vite |
-| 样式 | Tailwind CSS v4 (`@tailwindcss/vite`) |
-| 本地持久化 | IndexedDB（简历文件）+ localStorage（JD 文本）|
-| 后端框架 | Node.js + Express |
-| 文件解析 | multer（multipart/form-data）|
-| AI 平台 | Dify Chatflow |
-| LLM | Google Gemini（可在 Dify 内切换）|
+<img width="1732" height="2302" alt="AI Resume Assistant system architecture diagram" src="https://github.com/user-attachments/assets/f72d3dac-cc97-46ac-a17f-deaf65ecc7d4" />
 
 ---
 
-## 快速启动
+## Tech Stack
 
-### 1. 配置后端环境变量
+| Layer | Technology |
+|---|---|
+| Frontend | React 18 + Vite |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) |
+| Local Persistence | IndexedDB (resume files) + localStorage (job descriptions) |
+| Backend | Node.js + Express |
+| File Upload Handling | multer (`multipart/form-data`) |
+| AI Orchestration | Dify Chatflow |
+| LLM | Google Gemini (configurable through Dify) |
+
+---
+
+## Getting Started
+
+### 1. Configure Backend Environment Variables
+
+Navigate to the backend directory and create a local environment file:
 
 ```bash
 cd backend
 cp .env.example .env
 ```
 
-编辑 `.env`：
+Edit `.env` with your Dify configuration:
 
 ```env
 DIFY_API_KEY=app-xxxxxxxxxxxxxxxxxxxx
 DIFY_BASE_URL=https://api.dify.ai/v1
-DIFY_APP_MODE=chatflow          # chatflow 或 workflow
+DIFY_APP_MODE=chatflow
 PORT=3001
 ```
 
-### 2. 启动后端
+`DIFY_APP_MODE` supports `chatflow` or `workflow`.
+
+### 2. Start the Backend
 
 ```bash
 cd backend
 npm install
-npm run dev     # nodemon 热重载
-# 或
-npm start       # 生产模式
+npm run dev
 ```
 
-后端运行在 `http://localhost:3001`
+The development command uses nodemon for automatic server restarts.
 
-### 3. 启动前端
+Alternatively, start the application in production mode:
+
+```bash
+npm start
+```
+
+The backend runs at:
+
+`http://localhost:3001`
+
+### 3. Start the Frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
@@ -100,67 +114,90 @@ npm install
 npm run dev
 ```
 
-前端运行在 `http://localhost:5173`，Vite 自动将 `/api/*` 代理到后端。
+The frontend runs at:
+
+`http://localhost:5173`
+
+Vite automatically proxies requests matching `/api/*` to the backend.
 
 ---
 
-## 项目结构
+## Project Structure
 
-```
+```text
 ResumeAgent2/
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
 │   └── src/
-│       ├── index.js                      # Express 入口，注册路由
+│       ├── index.js
+│       │   # Express entry point and route registration
 │       └── routes/
-│           └── resumeAssistant.js        # 核心路由：文件上传 + Dify 调用
+│           └── resumeAssistant.js
+│               # Resume upload handling and Dify API integration
 │
 └── frontend/
-    ├── vite.config.js                    # 含 /api 反向代理配置
+    ├── vite.config.js
+    │   # Vite configuration and /api proxy
     ├── index.html
     └── src/
-        ├── App.jsx                       # 全局状态、视图切换、提交逻辑
+        ├── App.jsx
+        │   # Global state, navigation, and submission logic
         ├── main.jsx
-        ├── index.css                     # Tailwind + 自定义动画
+        ├── index.css
+        │   # Tailwind styles and custom animations
         └── components/
-            ├── Header.jsx                # 顶部导航栏
-            ├── HeroSection.jsx           # 标题 + 副文案
-            ├── ResumeUploadCard.jsx      # 简历上传（拖拽 / 点击）
-            ├── JobDescriptionCard.jsx    # JD 文本输入框
-            ├── FeatureOptionGrid.jsx     # 四功能 2×2 网格选择
-            ├── PrimaryActionSection.jsx  # 「开始智能诊断」按钮
-            ├── AnalysisProgressPanel.jsx # 分析进度面板（三步骤）
-            ├── ResultPage.jsx            # 结果页外壳
-            ├── DifyResultRenderer.jsx    # JSON 结果智能渲染器
-            └── FontPreview.jsx           # 字体预览（开发用）
+            ├── Header.jsx
+            │   # Navigation header
+            ├── HeroSection.jsx
+            │   # Hero title and description
+            ├── ResumeUploadCard.jsx
+            │   # Drag-and-drop and click-to-upload interface
+            ├── JobDescriptionCard.jsx
+            │   # Job description input
+            ├── FeatureOptionGrid.jsx
+            │   # Four-feature selection grid
+            ├── PrimaryActionSection.jsx
+            │   # Start analysis button
+            ├── AnalysisProgressPanel.jsx
+            │   # Three-step progress indicator
+            ├── ResultPage.jsx
+            │   # Results page container
+            ├── DifyResultRenderer.jsx
+            │   # Structured JSON response renderer
+            └── FontPreview.jsx
+                # Font preview for development
 ```
 
 ---
 
-## API 接口
+## API Reference
 
 ### `POST /api/resume-assistant`
 
-**Content-Type**: `multipart/form-data`
+**Content-Type:** `multipart/form-data`
 
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `action` | string | ✅ | 任务类型，见下表 |
-| `resume` | File | 可选 | 简历文件（pdf / doc / docx / txt），首次或文件变更时传 |
-| `jd` | string | 可选 | 岗位描述，首次或内容变更时传 |
-| `conversation_id` | string | 可选 | Dify 会话 ID，第二轮起传入以复用上下文 |
+This endpoint processes resume-related AI tasks by forwarding user inputs to the configured Dify application.
 
-**action 取值**：
+### Request Parameters
 
-| action | 功能 | 返回 JSON 字段 |
-|--------|------|----------------|
-| `match_score` | 岗位匹配度分析 | `score`, `overall_comment`, `matched_points[]`, `gaps[]`, `suggestions[]` |
-| `polish_experience` | 简历优化建议 | `summary`, `items[].{section, original, optimized, reason}` |
-| `custom_intro` | 定制自我介绍 | `opening`, `highlights[]`, `full_script` |
-| `interview_questions` | 高频面试问题预测 | `summary`, `questions[].{question, answer}` |
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `action` | string | Yes | Type of analysis task |
+| `resume` | File | No | Resume file (`pdf`, `doc`, `docx`, or `txt`); sent on the initial request or when changed |
+| `jd` | string | No | Job description; sent on the initial request or when updated |
+| `conversation_id` | string | No | Dify conversation ID used to reuse context across requests |
 
-**响应**：
+### Supported Actions
+
+| Action | Feature | JSON Response Fields |
+|---|---|---|
+| `match_score` | Job matching analysis | `score`, `overall_comment`, `matched_points[]`, `gaps[]`, `suggestions[]` |
+| `polish_experience` | Resume optimization | `summary`, `items[].{section, original, optimized, reason}` |
+| `custom_intro` | Personalized self-introduction | `opening`, `highlights[]`, `full_script` |
+| `interview_questions` | Interview question prediction | `summary`, `questions[].{question, answer}` |
+
+### Example Response
 
 ```json
 {
@@ -169,33 +206,68 @@ ResumeAgent2/
 }
 ```
 
----
+The `answer` field contains the response generated by the selected Dify workflow branch.
 
-## Dify Chatflow 配置
-
-在 Dify Chatflow 中需要配置以下输入变量：
-
-| 变量名 | 类型 | 说明 |
-|--------|------|------|
-| `action` | String | 任务类型，必填 |
-| `jd` | String | 岗位描述，选填 |
-| `resume` | File（document）| 简历文件，选填 |
-
-Chatflow 内部根据 `action` 的值路由到不同分支，每个分支调用 LLM 并要求其返回对应结构的 JSON。`sys.conversation_id` 由 Dify 自动管理，前端通过回传 `conversation_id` 复用同一对话，使后续请求无需重复传递简历和 JD。
+The `conversation_id` can be reused in subsequent requests to preserve the conversation context.
 
 ---
 
-## 智能复用机制
+## Dify Chatflow Configuration
 
-为避免每次都将大文件和长文本重新传给 Dify，前端维护两个布尔标记：
+The Dify Chatflow requires the following input variables:
 
-| 标记 | 含义 | 重置时机 |
-|------|------|----------|
-| `resumeSentToServer` | 当前简历已被 Dify 接收 | 用户上传新文件 / 删除文件 |
-| `jdSentToServer` | 当前 JD 已被 Dify 接收 | 用户编辑或删除 JD 文本 |
+| Variable | Type | Description |
+|---|---|---|
+| `action` | String | Required task identifier |
+| `jd` | String | Optional job description |
+| `resume` | File (document) | Optional resume file |
 
-每次提交前：
-- `sendResume = !resumeSentToServer && !!resumeFile`
-- `sendJd = !jdSentToServer && jd.trim().length > 0`
+### Workflow Logic
 
-标记在**发送请求前**置为 `true`（而非成功后），避免因 Dify 报错（如配额耗尽）导致无限重传。
+The Chatflow routes requests to different branches based on the value of `action`.
+
+Each branch:
+
+1. Receives the relevant user inputs.
+2. Executes an LLM task-specific prompt.
+3. Generates a structured JSON response.
+4. Returns the result to the application.
+
+Dify automatically manages `sys.conversation_id`.
+
+The frontend sends the returned `conversation_id` with subsequent requests, allowing the application to reuse existing resume and job-description context without resending unchanged inputs.
+
+---
+
+## Smart Context Reuse
+
+To avoid repeatedly uploading large resume files or long job descriptions, the frontend tracks whether each input has already been sent to Dify.
+
+### State Variables
+
+| Variable | Purpose | Reset Condition |
+|---|---|---|
+| `resumeSentToServer` | Indicates whether the current resume has been sent to Dify | User uploads a new resume or removes the existing file |
+| `jdSentToServer` | Indicates whether the current job description has been sent to Dify | User edits or removes the job description |
+
+### Request Preparation
+
+Before submitting a request, the application determines whether the resume and job description need to be sent:
+
+```javascript
+const sendResume = !resumeSentToServer && !!resumeFile;
+
+const sendJd = !jdSentToServer && jd.trim().length > 0;
+```
+
+If the inputs have already been sent and have not changed, they can be omitted from subsequent requests that reuse the same conversation context.
+
+### State Update Strategy
+
+Both state flags are set to `true` **before sending the request**, rather than after successful completion.
+
+This prevents repeated uploads when Dify returns an error, such as an exhausted API quota.
+
+The mechanism reduces redundant input transfers across multiple analysis tasks.
+
+---
