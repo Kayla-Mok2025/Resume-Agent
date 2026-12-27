@@ -22,7 +22,7 @@ export default function JobDescriptionCard({ value, onChange, onDelete, hasError
         shaking ? 'animate-shake' : ''].join(' ')}
       style={{ background: CARD_BG, boxShadow: hasError ? CARD_SHADOW_ERROR : CARD_SHADOW }}
     >
-      {/* 标题行 */}
+
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
@@ -35,11 +35,11 @@ export default function JobDescriptionCard({ value, onChange, onDelete, hasError
               </svg>
             </span>
             <h2 className="font-bold text-[24px]" style={{ color: DEEP_BROWN }}>
-              粘贴目标岗位描述
+              Job description
             </h2>
           </div>
           <p className="text-sm leading-relaxed pl-[34px]" style={{ color: '#000000' }}>
-            粘贴岗位职责和任职要求，帮系统更准确地判断匹配度
+            Include the job title, responsibilities and qualifications.
           </p>
         </div>
         {hasError && (
@@ -48,18 +48,17 @@ export default function JobDescriptionCard({ value, onChange, onDelete, hasError
               <circle cx="12" cy="12" r="10" fill="#FEE2E2" />
               <path d="M12 8v4M12 16h.01" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" />
             </svg>
-            <span className="text-xs font-medium" style={{ color: '#EF4444' }}>请填写岗位描述</span>
+            <span className="text-xs font-medium" style={{ color: '#EF4444' }}>Add a job description</span>
           </div>
         )}
       </div>
 
-      {/* 输入框（× 按钮在右上角内部） */}
       <div className="relative flex-1">
         <textarea
           value={value}
           onChange={(e) => onChange(e.target.value.slice(0, MAX_LENGTH))}
           rows={8}
-          placeholder="请粘贴职位名称、岗位职责、任职要求等内容..."
+          placeholder="Paste the job posting here..."
           className="w-full resize-none rounded-[18px] pb-8 px-5 py-4 text-sm leading-relaxed outline-none transition-all duration-200"
           style={{
             color: DEEP_BROWN,
@@ -76,7 +75,7 @@ export default function JobDescriptionCard({ value, onChange, onDelete, hasError
             e.currentTarget.style.boxShadow = 'none';
           }}
         />
-        {/* × 按钮：右上角悬浮在 textarea 内 */}
+
         {value && onDelete && (
           <button
             onClick={onDelete}
@@ -84,7 +83,7 @@ export default function JobDescriptionCard({ value, onChange, onDelete, hasError
             style={{ background: YELLOW, color: ORANGE }}
             onMouseEnter={(e) => { e.currentTarget.style.background = '#FEE2E2'; e.currentTarget.style.color = '#EF4444'; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = YELLOW; e.currentTarget.style.color = ORANGE; }}
-            title="清空岗位描述"
+            title="Clear job description"
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
               <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
@@ -97,7 +96,6 @@ export default function JobDescriptionCard({ value, onChange, onDelete, hasError
         </div>
       </div>
 
-      {/* 提示条 */}
       <div className="flex items-start gap-2.5 px-4 py-3 rounded-2xl"
         style={{ background: AREA_BG }}>
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="flex-shrink-0 mt-px">
@@ -105,7 +103,7 @@ export default function JobDescriptionCard({ value, onChange, onDelete, hasError
           <path d="M8 7v4M8 5.5v.5" stroke={ORANGE} strokeWidth="1.5" strokeLinecap="round" />
         </svg>
         <p className="text-sm leading-relaxed" style={{ color: '#000000' }}>
-          建议粘贴完整 JD，以获得更准确的分析结果
+          Include required and preferred skills.
         </p>
       </div>
     </div>

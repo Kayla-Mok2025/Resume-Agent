@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 
-const ACCEPTED = '.pdf,.doc,.docx,.txt';
+const ACCEPTED = '.pdf,.docx,.txt';
 
 const CARD_BG    = '#FFF9EE';
 const AREA_BG    = '#F9F2D7';
@@ -28,7 +28,7 @@ function UploadProgressBar({ progress, done }) {
     <div className="w-full">
       <div className="flex justify-between items-center mb-1.5">
         <span className="text-xs" style={{ color: MUTED_BRWN }}>
-          {done ? '上传完成' : '上传中...'}
+          {done ? 'Ready' : 'Preparing...'}
         </span>
         <span className="text-xs font-semibold" style={{ color: ORANGE }}>{progress}%</span>
       </div>
@@ -66,7 +66,7 @@ export default function ResumeUploadCard({
         boxShadow: hasError ? CARD_SHADOW_ERROR : CARD_SHADOW,
       }}
     >
-      {/* 标题行 */}
+
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-2.5 mb-1">
@@ -79,11 +79,11 @@ export default function ResumeUploadCard({
               </svg>
             </span>
             <h2 className="font-bold text-[24px]" style={{ color: DEEP_BROWN }}>
-              上传你的简历
+              Your resume
             </h2>
           </div>
           <p className="text-sm leading-relaxed pl-[34px]" style={{ color: '#000000' }}>
-            支持 PDF、Word、TXT，系统将自动提取并分析
+            Choose a PDF, DOCX or text file.
           </p>
         </div>
         {hasError && (
@@ -92,12 +92,11 @@ export default function ResumeUploadCard({
               <circle cx="12" cy="12" r="10" fill="#FEE2E2" />
               <path d="M12 8v4M12 16h.01" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" />
             </svg>
-            <span className="text-xs font-medium" style={{ color: '#EF4444' }}>请先上传简历</span>
+            <span className="text-xs font-medium" style={{ color: '#EF4444' }}>Choose a resume first</span>
           </div>
         )}
       </div>
 
-      {/* 上传区域 */}
       {uploadState === 'success' ? (
         <div className="rounded-2xl px-5 py-4 relative" style={{ background: AREA_BG }}>
           <button
@@ -106,7 +105,7 @@ export default function ResumeUploadCard({
             style={{ background: YELLOW, color: ORANGE }}
             onMouseEnter={(e) => { e.currentTarget.style.background = '#FEE2E2'; e.currentTarget.style.color = '#EF4444'; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = YELLOW; e.currentTarget.style.color = ORANGE; }}
-            title="删除文件"
+            title="Remove resume"
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
               <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
@@ -131,13 +130,12 @@ export default function ResumeUploadCard({
                   <svg width="9" height="9" viewBox="0 0 24 24" fill="none">
                     <path d="M5 13l4 4L19 7" stroke="#FFF9EE" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  已上传
+                  Ready
                 </span>
               </div>
             </div>
           </div>
           <div className="mt-4">
-            <UploadProgressBar progress={100} done />
           </div>
         </div>
       ) : (
@@ -182,8 +180,8 @@ export default function ResumeUploadCard({
                 </svg>
               </div>
               <div className="text-center">
-                <p className="text-sm font-medium" style={{ color: DEEP_BROWN }}>点击上传或拖拽文件到此处</p>
-                <p className="text-xs mt-1.5" style={{ color: MUTED_BRWN }}>PDF / DOCX / TXT，不超过 20MB</p>
+                <p className="text-sm font-medium" style={{ color: DEEP_BROWN }}>Drop your resume here</p>
+                <p className="text-xs mt-1.5" style={{ color: MUTED_BRWN }}>PDF, DOCX or TXT up to 10 MB</p>
               </div>
             </>
           )}
@@ -198,7 +196,7 @@ export default function ResumeUploadCard({
           onMouseEnter={(e) => { e.currentTarget.style.background = ORANGE; e.currentTarget.style.color = '#FFF9EE'; }}
           onMouseLeave={(e) => { e.currentTarget.style.background = YELLOW; e.currentTarget.style.color = DEEP_BROWN; }}
         >
-          选择简历文件
+          Choose file
         </button>
       )}
     </div>

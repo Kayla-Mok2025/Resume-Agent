@@ -20,27 +20,14 @@ export default function Header() {
               boxShadow: '0 3px 12px rgba(0,0,0,0.10)',
             }}
           >
-            <img
-              src="/logo-cat.png"
-              alt="西米"
-              className="w-full h-full object-cover"
-              style={{ mixBlendMode: 'multiply' }}
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-                e.currentTarget.parentElement.querySelector('.cat-fb').style.display = 'flex';
-              }}
-            />
-            <div className="cat-fb w-full h-full items-center justify-center text-base font-bold select-none"
-              style={{ display: 'none', color: '#2D1600' }}>
-              西
-            </div>
+            <span className="flex h-full items-center justify-center text-2xl font-bold">X</span>
           </div>
 
           <span
             className="font-bold select-none"
-            style={{ color: '#2D1600', fontSize: '22px', letterSpacing: '0.02em', fontFamily: "'ZCOOL XiaoWei', serif" }}
+            style={{ color: '#2D1600', fontSize: '22px', letterSpacing: '0.02em' }}
           >
-            西米求职
+            Ximi Career
           </span>
         </div>
       </div>
