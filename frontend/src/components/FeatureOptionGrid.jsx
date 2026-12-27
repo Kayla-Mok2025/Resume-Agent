@@ -8,7 +8,7 @@ const BLACK   = '#000000';
 const FEATURES = [
   {
     action: 'match_score',
-    label: '岗位匹配度分析',
+    label: 'Job match',
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
         <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
@@ -19,7 +19,7 @@ const FEATURES = [
   },
   {
     action: 'polish_experience',
-    label: '简历优化建议',
+    label: 'Resume edits',
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
         <path d="M11 4H6a2 2 0 00-2 2v13a2 2 0 002 2h11a2 2 0 002-2v-5"
@@ -31,7 +31,7 @@ const FEATURES = [
   },
   {
     action: 'custom_intro',
-    label: '定制自我介绍',
+    label: 'Personal pitch',
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
         <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"
@@ -42,7 +42,7 @@ const FEATURES = [
   },
   {
     action: 'question_prediction',
-    label: '高频面试问题预测',
+    label: 'Interview practice',
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
         <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"
@@ -58,7 +58,7 @@ export default function FeatureOptionGrid({ selected, onSelect, hasError, shakin
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
           <h3 className="font-bold" style={{ color: BLACK, fontSize: '26px' }}>
-            功能选择
+            Choose a task
           </h3>
           {hasError && (
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full"
@@ -68,14 +68,14 @@ export default function FeatureOptionGrid({ selected, onSelect, hasError, shakin
                 <path d="M12 8v4M12 16h.01" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" />
               </svg>
               <span className="text-xs font-medium" style={{ color: '#EF4444' }}>
-                请选择一个分析功能
+                Select a task to continue
               </span>
             </div>
           )}
         </div>
         <span className="text-xs px-3 py-1 rounded-full font-medium"
           style={{ background: 'rgba(255,249,238,0.2)', color: BLACK, border: '1px solid rgba(0,0,0,0.2)' }}>
-          单选
+          Pick one
         </span>
       </div>
 

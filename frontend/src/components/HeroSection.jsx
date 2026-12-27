@@ -5,17 +5,17 @@ export default function HeroSection() {
     <section className="pt-14 pb-10 px-10 text-center">
       <h1
         className="leading-[1.2] font-bold tracking-tight mb-5"
-        style={{ color: '#2D1600', fontSize: '46px', fontFamily: "'ZCOOL XiaoWei', serif" }}
+        style={{ color: '#2D1600', fontSize: '46px' }}
       >
-        西米求职——你的专属 AI 求职助手
+        Get ready for your next application
       </h1>
 
       <p
         className="leading-relaxed max-w-[560px] mx-auto"
         style={{ color: 'rgba(45,22,0,0.65)', fontSize: '17px' }}
       >
-        上传简历、粘贴岗位描述，快速获得更有针对性的<br className="hidden sm:block" />
-        求职分析与优化建议。
+        Compare your resume with a job posting. <br className="hidden sm:block" />
+        Get tailored edits and practice for your interview.
       </p>
 
       <div className="flex items-center justify-center gap-3 mt-10">

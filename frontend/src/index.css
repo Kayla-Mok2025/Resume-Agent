@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── 暖橙/杏黄色系 ── */
+
   --color-bg: #F9F2D7;
   --color-card: #FFF9EE;
   --color-surface: #FEF7E6;
@@ -16,7 +16,7 @@
   --color-border-default: #F0E0C8;
   --color-border-hover: #E8C8A0;
 
-  --font-sans: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-sans: system-ui, sans-serif;
 
   --animate-shimmer: shimmer 2.4s ease-in-out infinite;
   --animate-fade-in: fadeIn 0.45s cubic-bezier(0.16,1,0.3,1) forwards;
@@ -48,7 +48,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
   body {
-    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    font-family: system-ui, sans-serif;
     background: #F9F2D7;
     min-height: 100vh;
     color: #5C3A1E;

@@ -64,10 +64,10 @@ export default function PrimaryActionSection({
               <circle cx="12" cy="12" r="10" stroke="rgba(255,249,238,0.4)" strokeWidth="3" />
               <path d="M12 2a10 10 0 0110 10" stroke={CREAM_WH} strokeWidth="3" strokeLinecap="round" />
             </svg>
-            正在分析中...
+            Analyzing...
           </span>
         ) : (
-          '开始智能诊断'
+          'Analyze resume'
         )}
       </button>
     </div>
